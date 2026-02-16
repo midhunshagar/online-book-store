@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Bookstore</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">📚 Online Bookstore</div>
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('books')">Books</a>
+        <a onclick="showSection('categories')">Categories</a>
+        <a onclick="showSection('cart')">Cart</a>
+        <a onclick="showSection('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Discover Your Next Favorite Book 📖</h1>
+            <p>Explore thousands of books across Fiction, Technology, Business and more.</p>
+            <button onclick="showSection('books')">Browse Books</button>
+        </div>
+    </div>
+
+    <!-- FEATURED BOOKS -->
+    <div class="featured">
+        <h2>Featured Books</h2>
+
+        <div class="book-grid">
+
+            <div class="book-card">
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400">
+
+                <h3>Atomic Habits</h3>
+                <p class="price">$22</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+            </div>
+
+            <div class="book-card">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400">
+
+                <h3>Deep Work</h3>
+                <p class="price">$18</p>
+                <p class="rating">⭐⭐⭐⭐</p>
+            </div>
+
+            <div class="book-card">
+                <img src="https://picsum.photos/300/400">
+
+                <h3>Clean Code</h3>
+                <p class="price">$35</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <div class="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-boxes">
+            <div class="feature">
+                <h3>🚚 Fast Delivery</h3>
+                <p>Quick and reliable shipping.</p>
+            </div>
+            <div class="feature">
+                <h3>💳 Secure Payment</h3>
+                <p>100% safe and encrypted payments.</p>
+            </div>
+            <div class="feature">
+                <h3>📚 Wide Collection</h3>
+                <p>Thousands of books in every category.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+    <h2>Books</h2>
+
+    <select onchange="filterCategory(this.value)">
+        <option value="All">All</option>
+        <option value="Fiction">Fiction</option>
+        <option value="Technology">Technology</option>
+        <option value="Business">Business</option>
+    </select>
+
+    <div class="book-grid">
+
+        <div class="book-card" data-category="Fiction">
+            <img src="https://via.placeholder.com/200x250">
+            <h3>The Great Story</h3>
+            <p class="price">$20</p>
+            <p class="rating">⭐⭐⭐⭐</p>
+            <button onclick="addToCart('The Great Story',20)">Add to Cart</button>
+            <button onclick="openModal('The Great Story','An amazing fiction novel full of adventure.')">Preview</button>
+        </div>
+
+        <div class="book-card" data-category="Technology">
+            <img src="https://via.placeholder.com/200x250">
+            <h3>Modern Web Dev</h3>
+            <p class="price">$30</p>
+            <p class="rating">⭐⭐⭐⭐⭐</p>
+            <button onclick="addToCart('Modern Web Dev',30)">Add to Cart</button>
+            <button onclick="openModal('Modern Web Dev','Learn HTML, CSS & JavaScript from scratch.')">Preview</button>
+        </div>
+
+        <div class="book-card" data-category="Business">
+            <img src="https://via.placeholder.com/200x250">
+            <h3>Startup Guide</h3>
+            <p class="price">$25</p>
+            <p class="rating">⭐⭐⭐⭐</p>
+            <button onclick="addToCart('Startup Guide',25)">Add to Cart</button>
+            <button onclick="openModal('Startup Guide','Complete guide to building startups.')">Preview</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+    <h2>Categories</h2>
+    <ul>
+        <li>Fiction</li>
+        <li>Technology</li>
+        <li>Business</li>
+    </ul>
+</section>
+
+<!-- CART -->
+<section id="cart">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <h3 id="total"></h3>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea placeholder="Your Message"></textarea>
+    <button>Send Message</button>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 Online Bookstore | Frontend Project
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
